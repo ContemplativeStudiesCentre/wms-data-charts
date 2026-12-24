@@ -48,8 +48,11 @@ table.dataTable thead th { color: var(--ink-soft); font-weight: 600; }
 
 .hint { color: var(--ink-soft); font-size: 12.5px; margin: 6px 0 0; }
 
-/* The map takes its height from here rather than from R, so it can be
-   shorter on narrow screens where a world map is wide and flat. */
+/* Charts and maps take their height from here rather than from R. A height
+   set in R as well can disagree with this one, and the chart then gets its
+   own small scrollbar. The map is shorter on narrow screens, where a world
+   map is wide and flat. */
+.plotly.html-widget { height: 430px !important; }
 .map-box .plotly.html-widget { height: 520px !important; }
 @media (max-width: 560px) {
   .map-box .plotly.html-widget { height: 360px !important; }
