@@ -45,8 +45,7 @@ plot_ly(
     "GDP per capita: $%{x:,.0f}<br>",
     "Life expectancy: %{y:.1f} years<br>",
     "Population: %{customdata:,.1f} million<extra></extra>"
-  ),
-  height = 430
+  )
 ) |>
   base_layout(
     showlegend = FALSE,

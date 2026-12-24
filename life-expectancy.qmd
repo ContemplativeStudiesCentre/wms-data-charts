@@ -55,8 +55,7 @@ plot_ly(
   text = ~end_label, textposition = "middle right",
   textfont = list(color = ink, size = 12.5),
   cliponaxis = FALSE,
-  hovertemplate = "%{y:.1f} years<extra>%{fullData.name}</extra>",
-  height = 430
+  hovertemplate = "%{y:.1f} years<extra>%{fullData.name}</extra>"
 ) |>
   base_layout(
     showlegend = FALSE,
