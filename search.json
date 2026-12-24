@@ -1,0 +1,23 @@
+[
+  {
+    "objectID": "life-expectancy.html",
+    "href": "life-expectancy.html",
+    "title": "Life expectancy",
+    "section": "",
+    "text": "Life expectancy\n\nAverage number of years a newborn would live if death rates stayed as they were in the year of birth.\n\n\n\n\n\nCountries (chart and table)\n\n\n\n\n\n\n\n\n\nChartMapTable\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nGrey countries have no data in this demo dataset. Drag to pan, scroll to zoom, double-click to reset.\n\n\n\n\n\n\n\n\n\n\n\n\n\nData source: Based on free material from GAPMINDER.ORG, CC-BY LICENSE. Demo data, 1952–2007, standing in for the survey dataset."
+  },
+  {
+    "objectID": "gdp-life-expectancy.html",
+    "href": "gdp-life-expectancy.html",
+    "title": "Richer countries live longer",
+    "section": "",
+    "text": "Richer countries live longer\n\nGDP per capita against life expectancy in 2007. Each circle is a country, sized by population.\n\n\n\n\n\nContinent\n\n\n\nAfrica\n\n\n\nAmericas\n\n\n\nAsia\n\n\n\nEurope\n\n\n\nOceania\n\n\n\n\n\n\n\nPopulation (millions)\n\n\n\n\n\n\n\n\n\n\n\n\n\nDrag a box around circles to pick those countries out in the table; double-click the chart to clear. Clicking table rows highlights them in the chart.\n\n\n\n\n\n\n\n\nData source: Based on free material from GAPMINDER.ORG, CC-BY LICENSE. Demo data, 2007, standing in for the survey dataset."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Chart pages",
+    "section": "",
+    "text": "Chart pages\nEach page below is a standalone chart built with Quarto and R. Open one directly, or embed it in another site with an iframe.\n\nLife expectancy: line chart with a country selector, world map with a year slider, and a table with CSV download.\nGDP per capita and life expectancy: scatter chart with filters, linked to a table.\n\nTo embed a chart, use its full address as the src:\n&lt;iframe src=\"https://contemplativestudiescentre.github.io/wms-data-charts/life-expectancy.html\"\n        width=\"100%\" height=\"790\" style=\"border:0\"\n        loading=\"lazy\" title=\"Life expectancy\"&gt;&lt;/iframe&gt;"
+  }
+]

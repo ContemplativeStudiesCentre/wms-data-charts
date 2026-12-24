@@ -1,0 +1,56 @@
+/* Chart-page chrome: every chart page is one "frame" with a title, subtitle,
+   controls, Chart / Map / Table tabs and a source line. */
+
+:root {
+  --ink: #191919;
+  --ink-soft: #666666;
+  --rule: #e2e2e2;
+  --accent: #257de0;
+}
+
+html, body { background: #ffffff; }
+body { color: var(--ink); font-size: 15px; }
+
+/* Strip Quarto's page margins: the iframe is the frame. */
+#quarto-content { display: block !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; }
+#quarto-content > * { padding: 0 !important; }
+main.content { margin: 0 !important; padding: 12px 14px 10px !important; max-width: none !important; }
+#title-block-header { display: none; }
+html:not(.embedded) main.content { max-width: 920px !important; margin: 24px auto !important; }
+
+.chart-frame h1 { font-size: 22px; font-weight: 700; line-height: 1.25; margin: 0 0 2px; border: 0; padding: 0; }
+.chart-subtitle { color: var(--ink-soft); font-size: 14.5px; margin: 0 0 12px; }
+.chart-subtitle p, .chart-source p { margin: 0; }
+.chart-source { color: var(--ink-soft); font-size: 12.5px; margin-top: 10px; border-top: 1px solid var(--rule); padding-top: 8px; }
+
+/* Controls row (crosstalk filters) */
+.chart-controls { display: flex; flex-wrap: wrap; gap: 6px 28px; align-items: flex-end; margin-bottom: 8px; }
+.chart-controls .form-group { margin-bottom: 4px; min-width: 240px; flex: 1 1 240px; }
+.chart-controls .control-label { font-size: 12.5px; font-weight: 600; color: var(--ink-soft); margin-bottom: 2px; }
+.chart-controls .checkbox-inline, .chart-controls .checkbox { font-size: 14px; margin-right: 14px; }
+.chart-controls .selectize-input { font-size: 14px; }
+
+/* Tab strip */
+.panel-tabset .nav-tabs { border-bottom: 1px solid var(--rule); margin-bottom: 0; }
+.panel-tabset .nav-tabs .nav-link { color: var(--ink-soft); font-size: 14px; font-weight: 600; padding: 6px 14px;
+  border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; }
+.panel-tabset .nav-tabs .nav-link.active { color: var(--ink); border-bottom-color: var(--accent); }
+.panel-tabset .tab-content { border: 0; padding: 10px 0 0; }
+
+/* Tables */
+table.dataTable { font-size: 13.5px; width: 100% !important; }
+table.dataTable thead th { color: var(--ink-soft); font-weight: 600; }
+.dataTables_wrapper .dt-buttons .btn, .dataTables_wrapper .dt-button {
+  font-size: 13px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 4px; background: #fff; color: var(--ink); }
+.dataTables_wrapper .dataTables_filter input { font-size: 13px; }
+.dataTables_wrapper .dataTables_info, .dataTables_wrapper .dataTables_paginate { font-size: 13px; }
+.dataTables_wrapper { overflow-x: auto; }
+
+.hint { color: var(--ink-soft); font-size: 12.5px; margin: 6px 0 0; }
+
+/* The map takes its height from here rather than from R, so it can be
+   shorter on narrow screens where a world map is wide and flat. */
+.map-box .plotly.html-widget { height: 520px !important; }
+@media (max-width: 560px) {
+  .map-box .plotly.html-widget { height: 360px !important; }
+}
