@@ -1,0 +1,23 @@
+<script>
+// When this page is shown inside an iframe, tell the parent page how tall the
+// content is so it can size the iframe to fit. The message carries only a
+// number, so it is safe to send to any parent ("*"); the parent checks our
+// origin before acting on it.
+(function () {
+  if (window.parent === window) return;
+  document.documentElement.classList.add("embedded");
+  // Measure the chart frame itself: the page body never gets shorter than
+  // the iframe it sits in, so it cannot be used to shrink the iframe.
+  var main = document.querySelector("main") || document.body;
+  var last = 0;
+  function report() {
+    var height = Math.ceil(main.getBoundingClientRect().bottom + window.scrollY);
+    if (height && height !== last) {
+      last = height;
+      window.parent.postMessage({ type: "viz-height", height: height }, "*");
+    }
+  }
+  new ResizeObserver(report).observe(main);
+  window.addEventListener("load", report);
+})();
+</script>

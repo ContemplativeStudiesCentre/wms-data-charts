@@ -1,0 +1,11 @@
+# Quarto build output (published to the gh-pages branch, not kept here)
+/_site/
+/.quarto/
+
+# R and RStudio session files
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+**/*.quarto_ipynb

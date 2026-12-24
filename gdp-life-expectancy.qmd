@@ -1,0 +1,93 @@
+---
+pagetitle: "GDP per capita and life expectancy"
+---
+
+```{r}
+source("_common.R")
+
+latest <- gm[gm$year == max(gm$year), ]
+latest$pop_m <- round(latest$pop / 1e6, 1)
+rownames(latest) <- NULL
+
+# Chart and table are two views of the same rows: same group, same row keys.
+sd_chart <- SharedData$new(latest, group = "gdp-life")
+sd_table <- SharedData$new(
+  latest[, c("country", "continent", "gdpPercap", "lifeExp", "pop_m")],
+  group = "gdp-life"
+)
+```
+
+::::: {.chart-frame}
+
+# Richer countries live longer
+
+::: {.chart-subtitle}
+GDP per capita against life expectancy in 2007. Each circle is a country, sized by population.
+:::
+
+::: {.chart-controls}
+```{r}
+filter_checkbox("continent-filter", "Continent", sd_chart, ~continent, inline = TRUE)
+filter_slider("pop-filter", "Population (millions)", sd_chart, ~pop_m, step = 1, width = "100%")
+```
+:::
+
+```{r}
+plot_ly(
+  sd_chart, x = ~gdpPercap, y = ~lifeExp,
+  type = "scatter", mode = "markers",
+  size = ~pop, sizes = c(8, 46),
+  marker = list(color = pal_cat[1], opacity = 0.7, sizemode = "diameter",
+                line = list(color = surface, width = 1.5)),
+  text = ~country, customdata = ~pop_m,
+  hovertemplate = paste0(
+    "<b>%{text}</b><br>",
+    "GDP per capita: $%{x:,.0f}<br>",
+    "Life expectancy: %{y:.1f} years<br>",
+    "Population: %{customdata:,.1f} million<extra></extra>"
+  ),
+  height = 430
+) |>
+  base_layout(
+    showlegend = FALSE,
+    dragmode = "select",
+    xaxis = list(title = list(text = "GDP per capita (int-$, log scale)", standoff = 8),
+                 type = "log", tickangle = 0,
+                 tickvals = c(300, 1000, 3000, 10000, 30000),
+                 ticktext = c("$300", "$1k", "$3k", "$10k", "$30k"),
+                 gridcolor = grid_col, zeroline = FALSE),
+    yaxis = list(title = "", ticksuffix = " yrs", gridcolor = grid_col, zeroline = FALSE),
+    margin = list(l = 10, r = 10, t = 10, b = 45)
+  ) |>
+  highlight(on = "plotly_selected", off = "plotly_deselect",
+            opacityDim = 0.2, selected = attrs_selected(opacity = 0.9))
+```
+
+::: {.hint}
+Drag a box around circles to pick those countries out in the table; double-click the chart to clear. Clicking table rows highlights them in the chart.
+:::
+
+```{r}
+datatable(
+  sd_table,
+  rownames = FALSE,
+  colnames = c("Country", "Continent", "GDP per capita (int-$)",
+               "Life expectancy (years)", "Population (millions)"),
+  extensions = "Buttons",
+  class = "compact hover",
+  options = list(
+    dom = "Bfrtip",
+    buttons = csv_button("gdp-life-expectancy-2007"),
+    pageLength = 8,
+    order = list(list(3, "desc"))
+  )
+) |>
+  formatRound("gdpPercap", 0) |>
+  formatRound(c("lifeExp", "pop_m"), 1)
+```
+
+::: {.chart-source}
+**Data source:** Based on free material from [GAPMINDER.ORG](https://www.gapminder.org), CC-BY LICENSE. Demo data, 2007, standing in for the survey dataset.
+:::
+
+:::::

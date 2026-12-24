@@ -1,0 +1,26 @@
+project:
+  type: website
+  # Only the chart pages are rendered; the README stays a plain file.
+  render:
+    - "*.qmd"
+
+website:
+  title: "World Meditation Survey charts"
+  search: false
+
+format:
+  html:
+    theme: default
+    css: embed.css
+    include-after-body: embed.html
+    page-layout: full
+    toc: false
+    anchor-sections: false
+    # Keep libraries as shared files in site_libs/ rather than embedding a
+    # copy in every page, so plotly is downloaded once for all chart iframes.
+    embed-resources: false
+
+execute:
+  echo: false
+  warning: false
+  message: false

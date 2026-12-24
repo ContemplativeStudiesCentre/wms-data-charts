@@ -1,0 +1,22 @@
+---
+pagetitle: "Chart pages"
+---
+
+::: {.chart-frame}
+
+# Chart pages
+
+Each page below is a standalone chart built with Quarto and R. Open one directly, or embed it in another site with an iframe.
+
+- [Life expectancy](life-expectancy.html): line chart with a country selector, world map with a year slider, and a table with CSV download.
+- [GDP per capita and life expectancy](gdp-life-expectancy.html): scatter chart with filters, linked to a table.
+
+To embed a chart, use its full address as the `src`:
+
+```html
+<iframe src="https://contemplativestudiescentre.github.io/wms-data-charts/life-expectancy.html"
+        width="100%" height="790" style="border:0"
+        loading="lazy" title="Life expectancy"></iframe>
+```
+
+:::
